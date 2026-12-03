@@ -1,0 +1,36 @@
+package org.example;
+
+import java.util.List;
+
+public class GradeCalculator {
+
+    public String getLetter(int score) {
+        if (score < 0 || score > 100) {
+            throw new IllegalArgumentException("Score must be between 0 and 100");
+        }
+
+        if (score >= 91) return "A";
+        if (score >= 81) return "B";
+        if (score >= 71) return "C";
+        if (score >= 61) return "D";
+        if (score >= 51) return "E";
+        if (score >= 41) return "FX";
+        return "F";
+    }
+
+    public boolean isPassed(int score) {
+        return score >= 51;
+    }
+
+    public double getAverage(List<Integer> scores) {
+        if (scores.isEmpty()) {
+            return 0;
+        }
+
+        int sum = 0;
+        for (int score : scores) {
+            sum += score;
+        }
+        return (double) sum / scores.size();
+    }
+}
